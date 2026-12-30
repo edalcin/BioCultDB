@@ -40,9 +40,10 @@ const PROVIDERS = {
   gemini: {
     name: 'Google Gemini',
     models: [
-      { id: 'gemini-2.5-flash', name: 'Gemini 2.5 Flash' },
-      { id: 'gemini-2.5-pro', name: 'Gemini 2.5 Pro' },
-      { id: 'gemini-2.0-flash-thinking-exp-01-21', name: 'Gemini 2.0 Flash Thinking (Experimental)' }
+      { id: 'gemini-helium', name: 'Gemini Helium' },
+      { id: 'gemini-4-hydrogen', name: 'Gemini 4 Hydrogen' },
+      { id: 'gemini-4-neon', name: 'Gemini 4 Neon' },
+      { id: 'gemini-4-carbon', name: 'Gemini 4 Carbon' }
     ]
   },
   openrouter: {

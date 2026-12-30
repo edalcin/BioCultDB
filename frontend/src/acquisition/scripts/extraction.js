@@ -121,6 +121,10 @@ function extracaoIA() {
         const saved = localStorage.getItem('extracao_settings');
         if (saved) {
           this.settings = JSON.parse(saved);
+          // Gemini 2.x is no longer offered: a saved choice moves to the default.
+          if (this.settings.provider === 'gemini' && /^gemini-2\./.test(this.settings.model)) {
+            this.settings.model = 'gemini-helium';
+          }
         }
       } catch (e) {
         console.error('Failed to load settings:', e);
@@ -145,8 +149,10 @@ function extracaoIA() {
     },
 
     onProviderChange() {
-      this.tempSettings.model = '';
       this.updateAvailableModels();
+      // Gemini's first model (Helium) is the default; other providers start empty.
+      this.tempSettings.model =
+        this.tempSettings.provider === 'gemini' ? this.availableModels[0].id : '';
       this.validationStatus = '';
 
       if (this.tempSettings.provider === 'openrouter') {
@@ -167,9 +173,10 @@ function extracaoIA() {
           { id: 'gpt-4-turbo', name: 'GPT-4 Turbo' }
         ],
         gemini: [
-          { id: 'gemini-2.5-flash', name: 'Gemini 2.5 Flash' },
-          { id: 'gemini-2.5-pro', name: 'Gemini 2.5 Pro' },
-          { id: 'gemini-2.0-flash-thinking-exp-01-21', name: 'Gemini 2.0 Flash Thinking (Experimental)' }
+          { id: 'gemini-helium', name: 'Gemini Helium' },
+          { id: 'gemini-4-hydrogen', name: 'Gemini 4 Hydrogen' },
+          { id: 'gemini-4-neon', name: 'Gemini 4 Neon' },
+          { id: 'gemini-4-carbon', name: 'Gemini 4 Carbon' }
         ]
       };
 
