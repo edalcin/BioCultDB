@@ -57,7 +57,7 @@
     "cross-spawn": "^7.1.1",
     "ws": "^8.23.0",
     "nodemon": {
-      "minimatch": "^11.0.8"
+      "minimatch": "^11.0.25"
     }
   }
 }
